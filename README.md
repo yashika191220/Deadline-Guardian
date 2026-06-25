@@ -1,4 +1,5 @@
 **Problem Statement**
+
 People rarely miss deadlines because they forget—they miss them because they underestimate the time, effort, and planning required.
 Current productivity apps mostly provide reminders, leaving users to figure out how to finish their work.
 _Deadline Guardian AI_ shifts from passive reminders to proactive guidance by predicting risks and recommending actionable plans before it's too late.
