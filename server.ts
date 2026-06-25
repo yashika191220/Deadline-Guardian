@@ -485,9 +485,9 @@ Return your output strictly in JSON format. Do not include markdown codeblocks, 
 }
 `;
 
-    console.log('Sending task to Gemini model gemini-3.5-flash for predictive analysis...');
+    console.log('Sending task to Gemini model gemini-2.5-flash for predictive analysis...');
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
+      model: 'gemini-2.5-flash',
       contents: prompt,
     });
 
@@ -627,7 +627,7 @@ User's Latest Query: "${lastUserMessage}"
 Response (formatted with clear Markdown headers, bullet points, and highly professional layout):`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.5-flash',
+      model: 'gemini-2.5-flash',
       contents: promptWithHistory,
     });
 

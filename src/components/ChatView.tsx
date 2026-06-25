@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { ChatMessage, Task, User } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
+import Markdown from 'react-markdown';
 
 interface ChatViewProps {
   user: User;
@@ -147,16 +148,38 @@ export default function ChatView({ user, tasks, onSelectTask, onRefreshTasks }: 
                     ? 'bg-white text-slate-800 border border-slate-100 whitespace-pre-wrap' 
                     : 'bg-slate-900 text-white text-left'
                 }`}>
-                  {/* Clean bullet formatter representation for AI markdown results */}
-                  {m.text.split('\n').map((line, lIdx) => {
-                    if (line.startsWith('- ') || line.startsWith('* ')) {
-                      return <li key={lIdx} className="ml-4 list-disc mt-1">{line.slice(2)}</li>;
-                    }
-                    if (line.startsWith('### ') || line.startsWith('**')) {
-                      return <p key={lIdx} className="font-bold text-slate-900 mt-2">{line.replace(/### |\*\*/g, '')}</p>;
-                    }
-                    return <p key={lIdx} className="mt-1">{line}</p>;
-                  })}
+                  {isAi ? (
+                    <div className="markdown-body">
+                      <Markdown
+                        components={{
+                          h1: ({node, ...props}) => <h1 className="text-sm font-bold text-slate-900 mt-3 mb-1" {...props} />,
+                          h2: ({node, ...props}) => <h2 className="text-xs font-bold text-slate-900 mt-2.5 mb-1" {...props} />,
+                          h3: ({node, ...props}) => <h3 className="text-[11px] font-bold text-slate-900 mt-2 mb-1" {...props} />,
+                          p: ({node, ...props}) => <p className="mt-1 leading-relaxed" {...props} />,
+                          ul: ({node, ...props}) => <ul className="list-disc pl-4 mt-1 space-y-1" {...props} />,
+                          ol: ({node, ...props}) => <ol className="list-decimal pl-4 mt-1 space-y-1" {...props} />,
+                          li: ({node, ...props}) => <li className="mt-0.5" {...props} />,
+                          strong: ({node, ...props}) => <strong className="font-extrabold text-slate-900" {...props} />,
+                          em: ({node, ...props}) => <em className="italic text-slate-800" {...props} />,
+                          code: ({node, ...props}) => <code className="bg-slate-100 text-emerald-800 px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold" {...props} />,
+                        }}
+                      >
+                        {m.text}
+                      </Markdown>
+                    </div>
+                  ) : (
+                    <div className="markdown-body">
+                      <Markdown
+                        components={{
+                          p: ({node, ...props}) => <p className="leading-relaxed" {...props} />,
+                          strong: ({node, ...props}) => <strong className="font-extrabold text-white" {...props} />,
+                          em: ({node, ...props}) => <em className="italic text-slate-100" {...props} />,
+                        }}
+                      >
+                        {m.text}
+                      </Markdown>
+                    </div>
+                  )}
                 </div>
                 <span className="text-[9px] text-slate-400 font-bold block px-1">{m.timestamp}</span>
               </div>
